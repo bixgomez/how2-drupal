@@ -2448,10 +2448,19 @@ tr.toc-issue {
       display: block;
     }
   }
-  span.toc-issue-title {
+  td.toc-issue-title {
     padding-right: calc(var(--spacing) * 3);
     padding-left: calc(var(--spacing) * 4);
   }
+  td.toc-issue-action {
+    padding-inline: calc(var(--spacing) * 3);
+    white-space: nowrap;
+    width: 1%;
+  }
+}
+.toc-issue-unavailable {
+  color: var(--color-gray-500);
+  cursor: default;
 }
 a.toc-volume-title {
   padding-top: calc(var(--spacing) * 3);

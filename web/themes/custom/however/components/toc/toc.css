@@ -21,9 +21,20 @@ tr.toc-issue {
     }
   }
 
-  span.toc-issue-title {
+  td.toc-issue-title {
     @apply pl-4 pr-3;
   }
+
+  /* Width 1% keeps the link columns as narrow as their text, so the title column takes the rest. */
+  td.toc-issue-action {
+    @apply px-3 whitespace-nowrap;
+    width: 1%;
+  }
+}
+
+.toc-issue-unavailable {
+  @apply text-gray-500;
+  cursor: default;
 }
 
 a.toc-volume-title {
