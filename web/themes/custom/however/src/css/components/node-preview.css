@@ -1,0 +1,29 @@
+/* Node preview bar, moved into the admin bar by however_preprocess_html(). */
+.admin-info .node-preview-container {
+  @apply flex flex-wrap items-center gap-4 p-0;
+
+  position: static;
+  width: auto;
+
+  form {
+    @apply flex flex-wrap items-center gap-4;
+  }
+
+  .node-preview-backlink {
+    @apply text-base font-semibold leading-none py-[0.35em] px-2 rounded no-underline transition-all duration-200 ease-linear;
+
+    background-color: rgb(255 255 255 / 75%);
+  }
+
+  .node-preview-backlink:hover {
+    @apply bg-white text-red-500;
+  }
+
+  .form-item {
+    @apply flex items-center gap-2 m-0;
+  }
+
+  label {
+    @apply text-base font-semibold;
+  }
+}

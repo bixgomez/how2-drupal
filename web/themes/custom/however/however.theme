@@ -14,6 +14,15 @@ function however_preprocess_html(&$variables, $hook)
   if (!empty($variables['page']['sidebar'])) {
     $variables['attributes']['class'][] = 'has-sidebar';
   }
+
+  // Core puts the node preview bar ("Back to content editing", view mode)
+  // in page_top as a fixed overlay; show it in the admin bar below the
+  // header instead, where the local tasks tabs appear on other pages.
+  if (isset($variables['page_top']['node_preview'])) {
+    $variables['page']['admin_info']['node_preview'] = $variables['page_top']['node_preview'];
+    $variables['page']['admin_info']['node_preview']['#weight'] = -100;
+    unset($variables['page_top']['node_preview']);
+  }
 }
 
 /**
