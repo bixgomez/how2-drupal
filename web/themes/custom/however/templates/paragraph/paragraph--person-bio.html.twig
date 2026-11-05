@@ -8,8 +8,8 @@
 {% set hide_role = paragraph.field_hide_role_from_display.0.value|default('0') %}
 {% set role = content.field_override_role.0['#plain_text']|default('') %}
 
-{% set bio_override = content.field_override_bio.0['#text']|default('') %}
-{% set bio = paragraph.field_person.0.entity.body.0.value|default('') %}
+{# Only the bio published with this piece; the person page bio is never used here. #}
+{% set bio = content.field_override_bio.0['#text']|default('') %}
 
 {% include "@person-bio-card/person-bio-card.html.twig" with {
   image_alt: image_alt,
@@ -18,6 +18,5 @@
   name_linked: name_linked,
   hide_role: hide_role,
   role: role,
-  bio_override: bio_override,
   bio: bio
 } %}

@@ -1,7 +1,12 @@
-<tr>
-  <td colspan="3">
-    <a href="{{ url }}" class="toc-volume-title" rel="bookmark">{{ label }}</a>
-  </td>
-</tr>
+<tbody class="toc-volume">
+  <tr>
+    <td class="toc-volume-image" rowspan="{{ issue_count|default(0) + 1 }}">
+      {{ image }}
+    </td>
+    <td colspan="4">
+      <a href="{{ url }}" class="toc-volume-title" rel="bookmark">{{ label }}</a>
+    </td>
+  </tr>
 
-{{ content }}
+  {{ content }}
+</tbody>

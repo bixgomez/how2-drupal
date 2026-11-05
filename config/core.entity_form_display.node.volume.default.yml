@@ -7,9 +7,12 @@ dependencies:
     - field.field.node.volume.field_issues
     - field.field.node.volume.field_journal
     - field.field.node.volume.field_page_facsimile_link
+    - field.field.node.volume.field_volume_image
     - field.field.node.volume.field_volume_number
+    - image.style.thumbnail
     - node.type.volume
   module:
+    - image
     - link
     - path
 id: node.volume.default
@@ -58,6 +61,14 @@ content:
     settings:
       placeholder_url: ''
       placeholder_title: ''
+    third_party_settings: {  }
+  field_volume_image:
+    type: image_image
+    weight: 2
+    region: content
+    settings:
+      progress_indicator: throbber
+      preview_image_style: thumbnail
     third_party_settings: {  }
   field_volume_number:
     type: number

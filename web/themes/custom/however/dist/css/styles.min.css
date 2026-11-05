@@ -12,6 +12,7 @@
     --color-gray-50: oklch(98.5% 0.002 247.839);
     --color-gray-100: oklch(96.7% 0.003 264.542);
     --color-gray-200: oklch(92.8% 0.006 264.531);
+    --color-gray-300: oklch(87.2% 0.01 258.338);
     --color-gray-400: oklch(70.7% 0.022 261.325);
     --color-gray-500: oklch(55.1% 0.027 264.364);
     --color-gray-600: oklch(44.6% 0.03 256.802);
@@ -2459,8 +2460,23 @@ tr.toc-issue {
   }
 }
 .toc-issue-unavailable {
-  color: var(--color-gray-500);
+  color: var(--color-gray-300);
   cursor: default;
+}
+td.toc-volume-image {
+  display: none;
+  padding-right: calc(var(--spacing) * 6);
+  vertical-align: top;
+  @media (width >= 48rem) {
+    display: table-cell;
+  }
+  width: 13.75rem;
+  img {
+    display: block;
+    height: auto;
+    max-width: 100%;
+    padding-top: calc(var(--spacing) * 3);
+  }
 }
 a.toc-volume-title {
   padding-top: calc(var(--spacing) * 3);

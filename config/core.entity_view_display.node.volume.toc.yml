@@ -9,9 +9,12 @@ dependencies:
     - field.field.node.volume.field_journal
     - field.field.node.volume.field_journal_name
     - field.field.node.volume.field_page_facsimile_link
+    - field.field.node.volume.field_volume_image
     - field.field.node.volume.field_volume_number
+    - image.style.medium
     - node.type.volume
   module:
+    - image
     - layout_builder
     - user
 third_party_settings:
@@ -31,6 +34,17 @@ content:
       link: false
     third_party_settings: {  }
     weight: 0
+    region: content
+  field_volume_image:
+    type: image
+    label: hidden
+    settings:
+      image_link: ''
+      image_style: medium
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 1
     region: content
 hidden:
   field_archive_url: true

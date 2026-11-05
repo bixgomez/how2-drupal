@@ -33,8 +33,21 @@ tr.toc-issue {
 }
 
 .toc-issue-unavailable {
-  @apply text-gray-500;
+  @apply text-gray-300;
   cursor: default;
+}
+
+/* Each volume is its own tbody, so the image cell's rowspan cannot run into the next volume. */
+td.toc-volume-image {
+  @apply hidden pr-6 align-top md:table-cell;
+  width: 13.75rem;
+
+  img {
+    display: block;
+    height: auto;
+    max-width: 100%;
+    padding-top: calc(var(--spacing) * 3);
+  }
 }
 
 a.toc-volume-title {

@@ -18,4 +18,15 @@
       </span>
     {% endif %}
   </td>
+  <td class="toc-issue-action">
+    {% if has_page_facsimiles %}
+      <a href="{{ digital_url|default(url) }}/page-facsimiles" class="toc-issue-link">
+        Facsimiles<span class="visually-hidden"> of Vol. {{ volume_num }} No. {{ issue_num }}</span>
+      </a>
+    {% else %}
+      <span class="toc-issue-unavailable">
+        Facsimiles<span class="visually-hidden"> not available for Vol. {{ volume_num }} No. {{ issue_num }}</span>
+      </span>
+    {% endif %}
+  </td>
 </tr>

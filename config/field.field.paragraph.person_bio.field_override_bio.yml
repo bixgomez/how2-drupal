@@ -11,11 +11,12 @@ id: paragraph.person_bio.field_override_bio
 field_name: field_override_bio
 entity_type: paragraph
 bundle: person_bio
-label: 'Override bio'
+label: 'Contributor bio (as published)'
 description: ''
 required: false
 translatable: false
 default_value: {  }
 default_value_callback: ''
-settings: {  }
+settings:
+  allowed_formats: {  }
 field_type: text_long

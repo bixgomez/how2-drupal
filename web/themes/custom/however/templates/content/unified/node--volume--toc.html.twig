@@ -1,4 +1,6 @@
 {% include "@toc/toc-volume.html.twig" with {
   label: label,
-  content: content,
+  image: content.field_volume_image,
+  issue_count: node.field_issues|length,
+  content: content|without('field_volume_image'),
 } %}

@@ -1,8 +1,10 @@
 <div class="content">
 	<article class="journal">
-		<div class="journal-image">
-			{{ featured_image }}
-		</div>
+		{% if featured_image|render|trim is not empty %}
+			<div class="journal-image">
+				{{ featured_image }}
+			</div>
+		{% endif %}
 
 		<div class="journal-text">
 			<div class="journal-title">
