@@ -8,7 +8,7 @@ third_party_settings:
   menu_ui:
     available_menus: {  }
     parent: ''
-name: '- Article'
+name: Article
 type: article
 description: 'Publication article'
 help: null
