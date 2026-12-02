@@ -118,3 +118,29 @@ function however_customizations_update_11002(): string {
     ? (string) t('Restored the storage schema record for: @fields.', ['@fields' => implode(', ', $restored)])
     : (string) t('No storage schema records were missing.');
 }
+
+/**
+ * Deletes stale schema version entries of modules no longer on the site.
+ *
+ * jquery_ui, its three sub-modules, and tour were removed from the codebase,
+ * but their entries in the system.schema key/value store remained, so every
+ * "drush updb" printed a notice for each. An entry is deleted only when its
+ * module is not installed.
+ */
+function however_customizations_update_11003(): string {
+  $schema_versions = \Drupal::keyValue('system.schema');
+  $module_handler = \Drupal::moduleHandler();
+
+  $deleted = [];
+  foreach (['jquery_ui', 'jquery_ui_datepicker', 'jquery_ui_slider', 'jquery_ui_touch_punch', 'tour'] as $module) {
+    if ($module_handler->moduleExists($module) || !$schema_versions->has($module)) {
+      continue;
+    }
+    $schema_versions->delete($module);
+    $deleted[] = $module;
+  }
+
+  return $deleted
+    ? (string) t('Deleted stale schema version entries for: @modules.', ['@modules' => implode(', ', $deleted)])
+    : (string) t('No stale schema version entries were found.');
+}
