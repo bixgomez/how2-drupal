@@ -56,18 +56,6 @@ targetEntityType: node
 bundle: article
 mode: default
 content:
-  field_reference_blocks:
-    type: entity_reference_paragraphs
-    weight: 14
-    region: content
-    settings:
-      title: 'References block'
-      title_plural: 'References blocks'
-      edit_mode: open
-      add_mode: button
-      form_display_mode: default
-      default_paragraph_type: references
-    third_party_settings: {  }
   body:
     type: text_textarea_with_summary
     weight: 13
@@ -160,6 +148,18 @@ content:
       features:
         collapse_edit_all: collapse_edit_all
         duplicate: duplicate
+    third_party_settings: {  }
+  field_reference_blocks:
+    type: entity_reference_paragraphs
+    weight: 14
+    region: content
+    settings:
+      title: 'References block'
+      title_plural: 'References blocks'
+      edit_mode: open
+      add_mode: button
+      form_display_mode: default
+      default_paragraph_type: references
     third_party_settings: {  }
   field_section_reference:
     type: options_select
