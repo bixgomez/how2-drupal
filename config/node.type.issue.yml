@@ -8,10 +8,10 @@ third_party_settings:
   menu_ui:
     available_menus:
       - main
-    parent: ''
-name: Issue
+    parent: 'main:'
+name: '- Issue'
 type: issue
-description: 'UNIFIED - Publication issue (consolidates journal_issue + how2_issue)'
+description: 'Publication issue '
 help: null
 new_revision: true
 preview_mode: 1

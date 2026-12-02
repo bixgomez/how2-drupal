@@ -1,0 +1,206 @@
+uuid: 4dfcc8f9-430f-47a3-a7be-5653f1d8a259
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_display.node.page.default
+    - filter.format.footnote
+    - filter.format.full_html
+    - filter.format.no_filters
+    - filter.format.teaser_text
+    - filter.format.title_display
+    - media.type.audio
+    - media.type.document
+    - media.type.image
+    - media.type.remote_video
+    - media.type.video
+    - node.type.article
+    - node.type.external_link
+    - node.type.issue
+    - node.type.journal
+    - node.type.page
+    - node.type.page_facsimiles
+    - node.type.pdf_archive
+    - node.type.person
+    - node.type.photo
+    - node.type.section
+    - node.type.volume
+    - taxonomy.vocabulary.contributor_role
+    - taxonomy.vocabulary.journal
+    - taxonomy.vocabulary.media_type
+    - taxonomy.vocabulary.tags
+  module:
+    - contextual
+    - file
+    - filter
+    - help
+    - layout_builder
+    - layout_builder_component_attributes
+    - media
+    - node
+    - path
+    - system
+    - taxonomy
+    - toolbar
+    - update
+id: site_admin
+label: 'Site Administrator'
+weight: 4
+is_admin: false
+permissions:
+  - 'access administration pages'
+  - 'access content'
+  - 'access content overview'
+  - 'access contextual links'
+  - 'access files overview'
+  - 'access help pages'
+  - 'access media overview'
+  - 'access site in maintenance mode'
+  - 'access site reports'
+  - 'access taxonomy overview'
+  - 'access toolbar'
+  - 'access user profiles'
+  - 'administer account settings'
+  - 'administer layout builder component attributes'
+  - 'administer media'
+  - 'administer media types'
+  - 'administer menu'
+  - 'administer nodes'
+  - 'administer taxonomy'
+  - 'administer url aliases'
+  - 'administer users'
+  - 'cancel account'
+  - 'change own username'
+  - 'configure all page node layout overrides'
+  - 'configure any layout'
+  - 'configure editable page node layout overrides'
+  - 'create and edit custom blocks'
+  - 'create article content'
+  - 'create audio media'
+  - 'create document media'
+  - 'create image media'
+  - 'create issue content'
+  - 'create journal content'
+  - 'create media'
+  - 'create page content'
+  - 'create page_facsimiles content'
+  - 'create person content'
+  - 'create remote_video media'
+  - 'create section content'
+  - 'create terms in contributor_role'
+  - 'create terms in journal'
+  - 'create terms in media_type'
+  - 'create terms in tags'
+  - 'create url aliases'
+  - 'create video media'
+  - 'create volume content'
+  - 'delete all revisions'
+  - 'delete any article content'
+  - 'delete any audio media'
+  - 'delete any document media'
+  - 'delete any image media'
+  - 'delete any issue content'
+  - 'delete any journal content'
+  - 'delete any media'
+  - 'delete any page content'
+  - 'delete any page_facsimiles content'
+  - 'delete any person content'
+  - 'delete any section content'
+  - 'delete any volume content'
+  - 'delete article revisions'
+  - 'delete external_link revisions'
+  - 'delete issue revisions'
+  - 'delete journal revisions'
+  - 'delete media'
+  - 'delete own article content'
+  - 'delete own audio media'
+  - 'delete own document media'
+  - 'delete own external_link content'
+  - 'delete own files'
+  - 'delete own image media'
+  - 'delete own issue content'
+  - 'delete own journal content'
+  - 'delete own page content'
+  - 'delete own page_facsimiles content'
+  - 'delete own person content'
+  - 'delete own remote_video media'
+  - 'delete own section content'
+  - 'delete own video media'
+  - 'delete own volume content'
+  - 'delete page revisions'
+  - 'delete page_facsimiles revisions'
+  - 'delete person revisions'
+  - 'delete photo revisions'
+  - 'delete section revisions'
+  - 'delete terms in contributor_role'
+  - 'delete terms in journal'
+  - 'delete terms in media_type'
+  - 'delete terms in tags'
+  - 'delete volume revisions'
+  - 'edit any article content'
+  - 'edit any audio media'
+  - 'edit any document media'
+  - 'edit any image media'
+  - 'edit any issue content'
+  - 'edit any journal content'
+  - 'edit any page content'
+  - 'edit any page_facsimiles content'
+  - 'edit any person content'
+  - 'edit any photo content'
+  - 'edit any remote_video media'
+  - 'edit any section content'
+  - 'edit any video media'
+  - 'edit any volume content'
+  - 'edit own article content'
+  - 'edit own audio media'
+  - 'edit own document media'
+  - 'edit own image media'
+  - 'edit own issue content'
+  - 'edit own journal content'
+  - 'edit own page content'
+  - 'edit own page_facsimiles content'
+  - 'edit own pdf_archive content'
+  - 'edit own person content'
+  - 'edit own photo content'
+  - 'edit own remote_video media'
+  - 'edit own section content'
+  - 'edit own video media'
+  - 'edit own volume content'
+  - 'edit terms in contributor_role'
+  - 'edit terms in journal'
+  - 'edit terms in media_type'
+  - 'edit terms in tags'
+  - 'link to any page'
+  - 'manage layout builder component attributes'
+  - 'rebuild node access permissions'
+  - 'revert all revisions'
+  - 'revert article revisions'
+  - 'revert issue revisions'
+  - 'revert journal revisions'
+  - 'revert page revisions'
+  - 'revert page_facsimiles revisions'
+  - 'revert section revisions'
+  - 'revert volume revisions'
+  - 'select account cancellation method'
+  - 'update any media'
+  - 'update media'
+  - 'use text format footnote'
+  - 'use text format full_html'
+  - 'use text format no_filters'
+  - 'use text format teaser_text'
+  - 'use text format title_display'
+  - 'view all media revisions'
+  - 'view all revisions'
+  - 'view article revisions'
+  - 'view issue revisions'
+  - 'view journal revisions'
+  - 'view own unpublished content'
+  - 'view own unpublished media'
+  - 'view page revisions'
+  - 'view page_facsimiles revisions'
+  - 'view person revisions'
+  - 'view section revisions'
+  - 'view the administration theme'
+  - 'view update notifications'
+  - 'view user email addresses'
+  - 'view volume revisions'

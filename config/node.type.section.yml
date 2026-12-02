@@ -8,9 +8,9 @@ third_party_settings:
   menu_ui:
     available_menus: {  }
     parent: ''
-name: Section
+name: '- Section'
 type: section
-description: 'UNIFIED - Publication section (consolidates how_ever_section + how2_section)'
+description: 'Publication section'
 help: null
 new_revision: false
 preview_mode: 1
