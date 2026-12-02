@@ -9,9 +9,9 @@ third_party_settings:
     available_menus:
       - main
     parent: 'main:'
-name: Journal
+name: '- Journal'
 type: journal
-description: 'KEEPER - Journal landing page; parent of all volumes in the hierarchy (journal > volume > issue > section > article)'
+description: 'Journal landing page; parent of all volumes in the hierarchy (journal > volume > issue > section > article)'
 help: null
 new_revision: true
 preview_mode: 1

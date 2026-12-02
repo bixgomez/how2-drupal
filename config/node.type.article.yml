@@ -8,9 +8,9 @@ third_party_settings:
   menu_ui:
     available_menus: {  }
     parent: ''
-name: Article
+name: '- Article'
 type: article
-description: 'UNIFIED - Publication article (consolidates how_ever_article + how2_article)'
+description: 'Publication article'
 help: null
 new_revision: false
 preview_mode: 1

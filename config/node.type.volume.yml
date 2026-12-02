@@ -8,10 +8,10 @@ third_party_settings:
   menu_ui:
     available_menus:
       - main
-    parent: 'main:views_view:views.journal_volumes.page_1'
-name: Volume
+    parent: 'main:'
+name: '- Volume'
 type: volume
-description: 'UNIFIED - Publication volume (consolidates however_volume + how2_volume)'
+description: 'Publication volume'
 help: null
 new_revision: true
 preview_mode: 1
