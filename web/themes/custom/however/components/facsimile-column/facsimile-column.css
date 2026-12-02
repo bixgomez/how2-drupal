@@ -1,0 +1,185 @@
+/* Articles and sections with page facsimiles: from lg, the text and a facsimile column side by side. */
+.has-facsimiles {
+  @media (--lg) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 14rem;
+    column-gap: 2.5rem;
+    align-items: start;
+    max-width: calc(48rem + 2.5rem + 14rem);
+    margin-inline: auto;
+  }
+}
+
+/* Below lg the column follows the text, at the text's width. */
+.facsimile-column {
+  @apply w-full max-w-3xl mx-auto py-6;
+
+  @media (--lg) {
+    max-width: none;
+    padding-top: 0;
+  }
+
+  .field__items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+
+    @media (--lg) {
+      flex-direction: column;
+      flex-wrap: nowrap;
+    }
+  }
+
+  .field__item {
+    width: 9rem;
+
+    @media (--lg) {
+      width: 100%;
+    }
+  }
+
+  .field__item a {
+    display: block;
+  }
+
+  /* Each scan reads as a separate sheet of paper. */
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    background-color: #fff;
+    border: 1px solid rgb(0 0 0 / 20%);
+    box-shadow: 0 2px 6px rgb(0 0 0 / 15%);
+  }
+
+  a:focus-visible img {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+.facsimile-column__title {
+  @apply text-xl font-bold m-0;
+}
+
+.facsimile-column__hint {
+  @apply text-sm mt-1 mb-4;
+}
+
+/* Page facsimile viewer (scripts.js, howeverFacsimileViewer). */
+html.facsimile-viewer-open {
+  overflow: hidden;
+}
+
+.facsimile-viewer {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background-color: rgb(20 20 20 / 96%);
+  color: #fff;
+
+  &[open] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &::backdrop {
+    background-color: rgb(0 0 0 / 60%);
+  }
+
+  button {
+    @apply font-semibold rounded px-3 py-2;
+
+    background-color: rgb(255 255 255 / 15%);
+    color: #fff;
+    border: 0;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  button:hover:not(:disabled) {
+    background-color: rgb(255 255 255 / 30%);
+  }
+
+  button:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 2px;
+  }
+
+  button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+}
+
+.facsimile-viewer__bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+}
+
+.facsimile-viewer__status {
+  margin: 0;
+  font-weight: 600;
+}
+
+/* Narrow screens: page on top, Previous and Next side by side below it. From md: Previous | page | Next. */
+.facsimile-viewer__stage {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-areas:
+    "figure figure"
+    "prev next";
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 0.75rem;
+  padding: 0 1rem 1rem;
+
+  @media (--md) {
+    grid-template-areas: "prev figure next";
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-rows: minmax(0, 1fr);
+    align-items: center;
+  }
+}
+
+.facsimile-viewer__prev {
+  grid-area: prev;
+  justify-self: start;
+}
+
+.facsimile-viewer__next {
+  grid-area: next;
+  justify-self: end;
+}
+
+.facsimile-viewer__figure {
+  grid-area: figure;
+  min-height: 0;
+  height: 100%;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.facsimile-viewer__image {
+  max-width: 100%;
+  max-height: calc(100% - 2rem);
+  object-fit: contain;
+  background-color: #fff;
+}
+
+.facsimile-viewer__caption {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  text-align: center;
+}

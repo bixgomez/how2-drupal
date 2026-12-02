@@ -1,4 +1,5 @@
-<article class="article">
+{% set has_facsimiles = images['#items'] and not images['#items'].isEmpty %}
+<article class="article{{ has_facsimiles ? ' has-facsimiles' }}">
 	{% set person_bio_content = person_bio|render %}
 	{% set rendered_body_sections = [] %}
 	{% for item in content_body_sections %}
@@ -107,15 +108,9 @@
 			</div>
 		{% endfor %}
 
-		{% if images['#items'] and not images['#items'].isEmpty %}
-			<div class="content-section content-section--lg">
-				<h2>Article Images</h2>
-				<p>
-					Click on an image to open a full-screen version.
-				</p>
-				{{ images }}
-			</div>
-		{% endif %}
-
 	</div>
+
+	{% if has_facsimiles %}
+		{% include "@facsimile-column/facsimile-column.html.twig" with { images: images } %}
+	{% endif %}
 </article>

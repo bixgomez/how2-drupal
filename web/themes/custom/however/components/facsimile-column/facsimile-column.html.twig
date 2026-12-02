@@ -1,0 +1,14 @@
+{#
+  Page facsimiles shown beside the text of an article or section.
+  From the lg breakpoint the parent (.has-facsimiles) places this in a right
+  column; below it, the column follows the text. The thumbnails open the
+  page facsimile viewer (scripts.js, howeverFacsimileViewer).
+
+  Variables:
+  - images: the rendered field_journal_page_images_media field.
+#}
+<aside class="facsimile-column" aria-labelledby="facsimile-column-title">
+  <h2 id="facsimile-column-title" class="facsimile-column__title">Page facsimiles</h2>
+  <p class="facsimile-column__hint">Select a page to enlarge it.</p>
+  {{ images }}
+</aside>

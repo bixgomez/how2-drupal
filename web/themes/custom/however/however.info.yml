@@ -8,7 +8,6 @@ logo: assets/images/logo.png
 libraries:
   - however/global-styling
   - however/splide
-  - however/featherlight
   - however/theme-scripts
   - however/jquery-scripts
 
@@ -29,6 +28,7 @@ components:
     body-section: components/body-section
     toc: components/toc
     page-facsimiles: components/page-facsimiles
+    facsimile-column: components/facsimile-column
     publication-pager: components/publication-pager
 
 regions:

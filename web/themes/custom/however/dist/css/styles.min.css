@@ -2090,20 +2090,6 @@ input[type="tel"]::placeholder {
     display: block;
   }
 }
-.featherlight-image.featherlight-inner {
-  max-height: none !important;
-  height: auto !important;
-  width: auto !important;
-  max-width: 96%;
-}
-.featherlight-previous {
-  margin-right: 6px;
-  cursor: pointer;
-}
-.featherlight-next {
-  margin-left: 6px;
-  cursor: pointer;
-}
 .region-sidebar {
   :where(& > :not(:last-child)) {
     --tw-space-y-reverse: 0;
@@ -2942,6 +2928,170 @@ h3.item-teaser-subtitle {
     width: 100%;
     height: auto;
   }
+}
+.has-facsimiles {
+  @media (width >= 1024px) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 14rem;
+    column-gap: 2.5rem;
+    align-items: start;
+    max-width: calc(48rem + 2.5rem + 14rem);
+    margin-inline: auto;
+  }
+}
+.facsimile-column {
+  margin-inline: auto;
+  width: 100%;
+  max-width: var(--container-3xl);
+  padding-block: calc(var(--spacing) * 6);
+  @media (width >= 1024px) {
+    max-width: none;
+    padding-top: 0;
+  }
+  .field__items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    @media (width >= 1024px) {
+      flex-direction: column;
+      flex-wrap: nowrap;
+    }
+  }
+  .field__item {
+    width: 9rem;
+    @media (width >= 1024px) {
+      width: 100%;
+    }
+  }
+  .field__item a {
+    display: block;
+  }
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    background-color: #fff;
+    border: 1px solid rgb(0 0 0 / 20%);
+    box-shadow: 0 2px 6px rgb(0 0 0 / 15%);
+  }
+  a:focus-visible img {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+.facsimile-column__title {
+  margin: calc(var(--spacing) * 0);
+  font-size: var(--text-xl);
+  line-height: var(--tw-leading, var(--text-xl--line-height));
+  --tw-font-weight: var(--font-weight-bold);
+  font-weight: var(--font-weight-bold);
+}
+.facsimile-column__hint {
+  margin-top: calc(var(--spacing) * 1);
+  margin-bottom: calc(var(--spacing) * 4);
+  font-size: var(--text-sm);
+  line-height: var(--tw-leading, var(--text-sm--line-height));
+}
+html.facsimile-viewer-open {
+  overflow: hidden;
+}
+.facsimile-viewer {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background-color: rgb(20 20 20 / 96%);
+  color: #fff;
+  &[open] {
+    display: flex;
+    flex-direction: column;
+  }
+  &::backdrop {
+    background-color: rgb(0 0 0 / 60%);
+  }
+  button {
+    border-radius: 0.25rem;
+    padding-inline: calc(var(--spacing) * 3);
+    padding-block: calc(var(--spacing) * 2);
+    --tw-font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-semibold);
+    background-color: rgb(255 255 255 / 15%);
+    color: #fff;
+    border: 0;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  button:hover:not(:disabled) {
+    background-color: rgb(255 255 255 / 30%);
+  }
+  button:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 2px;
+  }
+  button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+}
+.facsimile-viewer__bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+}
+.facsimile-viewer__status {
+  margin: 0;
+  font-weight: 600;
+}
+.facsimile-viewer__stage {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-areas: "figure figure"
+    "prev next";
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 0.75rem;
+  padding: 0 1rem 1rem;
+  @media (width >= 768px) {
+    grid-template-areas: "prev figure next";
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-rows: minmax(0, 1fr);
+    align-items: center;
+  }
+}
+.facsimile-viewer__prev {
+  grid-area: prev;
+  justify-self: start;
+}
+.facsimile-viewer__next {
+  grid-area: next;
+  justify-self: end;
+}
+.facsimile-viewer__figure {
+  grid-area: figure;
+  min-height: 0;
+  height: 100%;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.facsimile-viewer__image {
+  max-width: 100%;
+  max-height: calc(100% - 2rem);
+  object-fit: contain;
+  background-color: #fff;
+}
+.facsimile-viewer__caption {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  text-align: center;
 }
 h3.body-section-references-title {
   font-size: var(--text-base);

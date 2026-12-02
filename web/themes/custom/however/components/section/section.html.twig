@@ -1,23 +1,6 @@
-{% set has_image = 0 %}
-{% set the_image = '' %}
+{% set has_facsimiles = images['#items'] and not images['#items'].isEmpty %}
 
-{% if image_caption['#items'] and image_caption['#items']|length > 0 %}
-	{% set image_caption_content = image_caption|render|striptags|trim %}
-	{% if image_caption_content and image_caption_content != '' %}
-		{% set has_image = 1 %}
-		{% set the_image = image_caption %}
-	{% endif %}
-{% endif %}
-
-{% if images['#items'] and images['#items']|length > 0 %}
-	{% set images_content = images|render|trim %}
-	{% if '<img' in images_content %}
-		{% set has_image = 1 %}
-		{% set the_image = images %}
-	{% endif %}
-{% endif %}
-
-<article class="section">
+<article class="section{{ has_facsimiles ? ' has-facsimiles' }}">
 	{% set person_bio_content = person_bio|render %}
 
 	<div class="content">
@@ -71,16 +54,9 @@
 			</div>
 		{% endif %}
 
-		{% if has_image %}
-			<div class="content-section content-section--lg">
-				<h2>Section Images</h2>
-				<p>
-					Click on an image to open a full-screen version.
-				</p>
-				{{ images }}
-			</div>
-		{% endif %}
-
 	</div>
 
+	{% if has_facsimiles %}
+		{% include "@facsimile-column/facsimile-column.html.twig" with { images: images } %}
+	{% endif %}
 </article>

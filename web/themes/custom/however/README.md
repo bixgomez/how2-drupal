@@ -15,7 +15,7 @@ This theme provides a clean, responsive design for academic publications, featur
 - 🧩 **Component-based architecture** for maintainable code
 - ⚡ **Modern build pipeline** with automated CSS/JS processing
 - 🔄 **Live reload** development environment with BrowserSync
-- 📸 **Gallery support** with Featherlight lightbox
+- **Page facsimile viewer**: a dialog with bounded previous and next buttons (`src/js/scripts.js`)
 - 🎠 **Carousel functionality** with Slick slider
 - 🔍 **Search optimization** with custom templates
 
@@ -287,12 +287,11 @@ The theme provides additional template variables:
 
 ### CSS Libraries
 - **Tailwind CSS** - Utility-first CSS framework
-- **Featherlight** - Lightbox gallery functionality
 - **Slick** - Carousel and slider functionality
 
 ### JavaScript Libraries
 - **jQuery** - DOM manipulation (Drupal core dependency)
-- **Featherlight** - Gallery interactions
+- **Page facsimile viewer** - Vanilla JS in `scripts.js`, using the native `<dialog>` element
 - **Slick** - Carousel behavior
 
 ### Build Tools
@@ -330,9 +329,8 @@ The build system watches:
 **Global (every page):**
 - `however/global-styling` - Main CSS
 - `however/theme-scripts` - Vanilla JS
-- `however/jquery-scripts` - jQuery + Slick + Featherlight
+- `however/jquery-scripts` - jQuery + Slick
 - `however/slick` - Carousel functionality  
-- `however/featherlight` - Lightbox for images
 
 ## Troubleshooting
 

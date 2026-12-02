@@ -1,14 +1,3 @@
-featherlight:
-  css:
-    theme:
-      vendor/featherlight/release/featherlight.min.css: {}
-      vendor/featherlight/release/featherlight.gallery.min.css: {}
-  js:
-    vendor/featherlight/release/featherlight.min.js: {}
-    vendor/featherlight-gallery/featherlight.gallery.min.js: {}
-  dependencies:
-    - core/jquery
-
 splide:
   css:
     theme:
@@ -31,7 +20,6 @@ jquery-scripts:
     - core/drupal
     - core/jquery
     - core/once
-    - however/featherlight
 
 # Updated to use minified CSS from Vite
 global-styling:
