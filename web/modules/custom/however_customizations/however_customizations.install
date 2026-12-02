@@ -87,3 +87,34 @@ function however_customizations_update_11001(): string {
 
   return (string) t('Created the migration map table.');
 }
+
+/**
+ * Restores the missing storage schema records of two node fields.
+ *
+ * The tables of field_legacy_html_archive and layout_builder__layout exist
+ * and match their definitions, but Drupal's record of their table layout
+ * (entity.storage_schema.sql) is missing, so the status report lists them as
+ * needing an update. Updating each definition through the core API writes the
+ * record; with data present and nothing changed, no table or index is touched.
+ */
+function however_customizations_update_11002(): string {
+  $update_manager = \Drupal::entityDefinitionUpdateManager();
+  $schema_records = \Drupal::keyValue('entity.storage_schema.sql');
+
+  $restored = [];
+  foreach (['field_legacy_html_archive', 'layout_builder__layout'] as $field_name) {
+    if ($schema_records->get('node.field_schema_data.' . $field_name)) {
+      continue;
+    }
+    $definition = $update_manager->getFieldStorageDefinition($field_name, 'node');
+    if ($definition === NULL) {
+      continue;
+    }
+    $update_manager->updateFieldStorageDefinition($definition);
+    $restored[] = $field_name;
+  }
+
+  return $restored
+    ? (string) t('Restored the storage schema record for: @fields.', ['@fields' => implode(', ', $restored)])
+    : (string) t('No storage schema records were missing.');
+}
