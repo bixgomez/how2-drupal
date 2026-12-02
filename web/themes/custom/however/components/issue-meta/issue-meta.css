@@ -41,6 +41,13 @@
         margin-top: 0;
       }
 
+      /* From md up the row is horizontal; push the archive link to its far right. */
+      > .archive-url {
+        @media (--md) {
+          margin-left: auto;
+        }
+      }
+
       &:not(:has(> div)) {
         margin-top: -0.5rem;
       }

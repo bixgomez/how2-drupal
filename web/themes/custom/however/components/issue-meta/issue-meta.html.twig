@@ -36,6 +36,14 @@
 			</div>
 		{% endif %}
 
+		{% if section_links %}
+			{% for section_link in section_links %}
+				<div class="section-link">
+					> <a href="{{ section_link.url }}">{{ section_link.title }}</a>
+				</div>
+			{% endfor %}
+		{% endif %}
+
 		{% if archive_url|render|trim is not empty %}
 			<div class="archive-url">
 				<a href="{{ archive_url }}">html archive</a>
@@ -46,14 +54,6 @@
 			<div class="pdf-url">
 				<a href="{{ pdf_url }}">Download PDF</a>
 			</div>
-		{% endif %}
-
-		{% if section_links %}
-			{% for section_link in section_links %}
-				<div class="section-link">
-					> <a href="{{ section_link.url }}">{{ section_link.title }}</a>
-				</div>
-			{% endfor %}
 		{% endif %}
 
 	</div>

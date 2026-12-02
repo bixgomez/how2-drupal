@@ -2918,6 +2918,11 @@ h3.item-teaser-subtitle {
       > div {
         margin-top: 0;
       }
+      > .archive-url {
+        @media (width >= 768px) {
+          margin-left: auto;
+        }
+      }
       &:not(:has(> div)) {
         margin-top: -0.5rem;
       }
