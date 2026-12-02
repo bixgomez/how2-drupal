@@ -13,3 +13,11 @@ services:
       - '@however_customizations.legacy_text_link_rewriter'
     tags:
       - { name: drush.command }
+
+  however_customizations.references_migration_commands:
+    class: Drupal\however_customizations\Drush\Commands\ReferencesMigrationCommands
+    arguments:
+      - '@entity_type.manager'
+      - '@entity_field.manager'
+    tags:
+      - { name: drush.command }
