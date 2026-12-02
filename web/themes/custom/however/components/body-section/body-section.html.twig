@@ -16,21 +16,9 @@
 		</div>
 	{% endif %}
 
-  {% if references %}
-    <div class="body-section-references">
-			{% if references_title %}
-				<h3 class="references-title">
-					{{ references_title }}
-				</h3>
-			{% endif %}
-
-			{% if references %}
-				<div class="references">
-					{{ references|raw }}
-				</div>
-			{% endif %}
-		</div>
-
+	{# Repeatable References blocks; each renders through paragraph--references.html.twig. #}
+	{% if references|render|trim %}
+		{{ references }}
 	{% endif %}
 
 </article>

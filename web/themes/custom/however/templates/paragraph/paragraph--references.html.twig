@@ -1,0 +1,19 @@
+{#
+  One titled references block (References, Notes, Works Cited).
+  Used in the repeatable field_reference_blocks on body sections and articles.
+#}
+{% set references_title = content.field_references_title.0['#context'].value|default('') %}
+{% set references = content.field_references.0['#text']|default('') %}
+
+{% if references %}
+  <div class="body-section-references">
+    {% if references_title %}
+      <h3 class="references-title">
+        {{ references_title }}
+      </h3>
+    {% endif %}
+    <div class="references">
+      {{ references|raw }}
+    </div>
+  </div>
+{% endif %}

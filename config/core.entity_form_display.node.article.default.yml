@@ -3,6 +3,7 @@ langcode: en
 status: true
 dependencies:
   config:
+    - field.field.node.article.field_reference_blocks
     - field.field.node.article.body
     - field.field.node.article.field_archive_url
     - field.field.node.article.field_body_sections
@@ -55,6 +56,18 @@ targetEntityType: node
 bundle: article
 mode: default
 content:
+  field_reference_blocks:
+    type: entity_reference_paragraphs
+    weight: 14
+    region: content
+    settings:
+      title: 'References block'
+      title_plural: 'References blocks'
+      edit_mode: open
+      add_mode: button
+      form_display_mode: default
+      default_paragraph_type: references
+    third_party_settings: {  }
   body:
     type: text_textarea_with_summary
     weight: 13

@@ -3,6 +3,7 @@ langcode: en
 status: true
 dependencies:
   config:
+    - field.field.paragraph.body_sections.field_reference_blocks
     - field.field.paragraph.body_sections.field_references
     - field.field.paragraph.body_sections.field_references_title
     - field.field.paragraph.body_sections.field_text
@@ -11,6 +12,7 @@ dependencies:
     - paragraphs.paragraphs_type.body_sections
   module:
     - field_group
+    - paragraphs
     - text
 third_party_settings:
   field_group:
@@ -35,6 +37,18 @@ targetEntityType: paragraph
 bundle: body_sections
 mode: default
 content:
+  field_reference_blocks:
+    type: entity_reference_paragraphs
+    weight: 4
+    region: content
+    settings:
+      title: 'References block'
+      title_plural: 'References blocks'
+      edit_mode: open
+      add_mode: button
+      form_display_mode: default
+      default_paragraph_type: references
+    third_party_settings: {  }
   field_references:
     type: text_textarea
     weight: 6

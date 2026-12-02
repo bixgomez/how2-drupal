@@ -83,6 +83,12 @@
 			</div>
 		{% endif %}
 
+		{% if body_references|render|trim %}
+			<div class="content-section content-section--lg">
+				{{ body_references }}
+			</div>
+		{% endif %}
+
 		{% if rendered_body_sections|length > 1 %}
 			<div class="content-section content-section--lg">
 				<ul class="body-section-links">

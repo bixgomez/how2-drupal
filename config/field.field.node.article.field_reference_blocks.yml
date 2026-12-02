@@ -1,0 +1,30 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_reference_blocks
+    - node.type.article
+    - paragraphs.paragraphs_type.references
+  module:
+    - entity_reference_revisions
+id: node.article.field_reference_blocks
+field_name: field_reference_blocks
+entity_type: node
+bundle: article
+label: References
+description: 'One or more titled blocks (References, Notes, Works Cited), shown in this order.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      references: references
+    negate: 0
+    target_bundles_drag_drop:
+      references:
+        weight: 0
+        enabled: true
+field_type: entity_reference_revisions

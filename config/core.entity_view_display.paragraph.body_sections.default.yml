@@ -3,6 +3,7 @@ langcode: en
 status: true
 dependencies:
   config:
+    - field.field.paragraph.body_sections.field_reference_blocks
     - field.field.paragraph.body_sections.field_references
     - field.field.paragraph.body_sections.field_references_title
     - field.field.paragraph.body_sections.field_text
@@ -10,12 +11,22 @@ dependencies:
     - field.field.paragraph.body_sections.field_title_display
     - paragraphs.paragraphs_type.body_sections
   module:
+    - entity_reference_revisions
     - text
 id: paragraph.body_sections.default
 targetEntityType: paragraph
 bundle: body_sections
 mode: default
 content:
+  field_reference_blocks:
+    type: entity_reference_revisions_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: ''
+    third_party_settings: {  }
+    weight: 5
+    region: content
   field_references:
     type: text_default
     label: hidden
