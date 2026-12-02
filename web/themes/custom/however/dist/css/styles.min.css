@@ -604,6 +604,9 @@ blockquote {
     margin-bottom: 0;
   }
 }
+blockquote {
+  margin-left: 2.5em;
+}
 h1 {
   font-size: var(--text-3xl);
   line-height: var(--tw-leading, var(--text-3xl--line-height));

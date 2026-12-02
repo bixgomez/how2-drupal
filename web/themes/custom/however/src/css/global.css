@@ -69,6 +69,11 @@ blockquote {
   }
 }
 
+/* Inset quotations by a fixed amount at every width, so prose wraps at the inset and poetry keeps its line breaks. */
+blockquote {
+  margin-left: 2.5em;
+}
+
 h1 {
   @apply text-3xl font-bold;
 }
