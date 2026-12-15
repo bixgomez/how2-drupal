@@ -7,7 +7,7 @@ Drupal site for the digital archive of the literary journals How(ever) and How2.
 - Platform: Drupal, core 11.3.13 per `composer.lock`.
 - Local environment: DDEV, project name `however-drupal`.
 - DDEV project type in `.ddev/config.yaml`: `drupal10`.
-- Project root: `/Users/gilbert/Sites/LINODE/var/www/html/however/`
+- Project root: `/Users/gilbert/Projects/SUNY Buffalo/however/`
 - Web root: `web/`
 - PHP: 8.4 (`.ddev/config.yaml`; the `composer.json` platform setting matches).
 - Database: MySQL 8.0. Web server: nginx-fpm.
@@ -35,5 +35,5 @@ Drupal site for the digital archive of the literary journals How(ever) and How2.
 
 - Ask before running Git, Composer, npm, or any linter or formatter.
 - Commands that change the database or configuration (`updb`, `cim`, `cex`, `sql-*`) need approval, and are never run against production.
-- Site notes and branch logs live in `/Users/gilbert/Sites/LINODE/home/bixgomez/dev_assets/site_notes/however/`.
+- Site notes and branch logs live in `/Users/gilbert/Projects/dev-notes/site-specific/however/`.
 - Start with `PROJECT_OVERVIEW.md` in that directory; `TO_DO.md` and `OPEN_QUESTIONS.md` hold current status.

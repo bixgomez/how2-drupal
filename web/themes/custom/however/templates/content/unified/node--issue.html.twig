@@ -31,5 +31,5 @@
   sections_new: sections_new_entities,
   person_bio: person_bio_entities,
   page_facsimiles: content.field_journal_page_images_media,
-  pdf_url: node.field_issue_pdf[0]|file_url,
+  pdf_url: node.field_issue_pdf[0] ? node.field_issue_pdf[0]|file_url : null,
 } %}

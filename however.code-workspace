@@ -2,11 +2,11 @@
   "folders": [
     {
       "name": "LINODE",
-      "path": "../../../..",
+      "path": "../../LINODE",
     },
     {
       "name": "Site Notes",
-      "path": "../../../../home/bixgomez/dev_assets/site_notes/however",
+      "path": "../../dev-notes/site-specific/however",
     },
     {
       "name": "Site Root",
