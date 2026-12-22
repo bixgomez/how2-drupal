@@ -115,3 +115,6 @@ dev_assets
 /web/sites/default/settings.php
 settings.php
 .vscrof
+
+# Claude Code settings for this machine only.
+/.claude/settings.local.json
