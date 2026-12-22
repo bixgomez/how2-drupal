@@ -1,19 +1,13 @@
-{% set image_alt = paragraph.field_person.0.entity.field_headshot.0.alt|default('') %}
-{% set image_uri = paragraph.field_person.0.entity.field_headshot.0.entity.uri.value|default('') %}
-{% set image_url = image_uri ? file_url(image_uri) : '' %}
-
 {% set name = content.field_person.0['#title']|default('') %}
 {% set name_linked = content.field_person|default('') %}
 
 {% set hide_role = paragraph.field_hide_role_from_display.0.value|default('0') %}
 {% set role = content.field_override_role.0['#plain_text']|default('') %}
 
-{# Only the bio published with this piece; the person page bio is never used here. #}
+{# Only the bio published with this piece; the person page bio and photo are never used here. #}
 {% set bio = content.field_override_bio.0['#text']|default('') %}
 
 {% include "@person-bio-card/person-bio-card.html.twig" with {
-  image_alt: image_alt,
-  image_url: image_url,
   name: name,
   name_linked: name_linked,
   hide_role: hide_role,

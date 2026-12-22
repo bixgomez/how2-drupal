@@ -7,26 +7,29 @@
       Digital<span class="visually-hidden"> version of Vol. {{ volume_num }} No. {{ issue_num }}</span>
     </a>
   </td>
-  <td class="toc-issue-action">
-    {% if pdf_url %}
-      <a href="{{ pdf_url }}" class="toc-issue-link">
-        PDF<span class="visually-hidden"> of Vol. {{ volume_num }} No. {{ issue_num }}</span>
-      </a>
-    {% else %}
-      <span class="toc-issue-unavailable">
-        PDF<span class="visually-hidden"> not yet available for Vol. {{ volume_num }} No. {{ issue_num }}</span>
-      </span>
-    {% endif %}
-  </td>
-  <td class="toc-issue-action">
-    {% if has_page_facsimiles %}
-      <a href="{{ digital_url|default(url) }}/page-facsimiles" class="toc-issue-link">
-        Facsimiles<span class="visually-hidden"> of Vol. {{ volume_num }} No. {{ issue_num }}</span>
-      </a>
-    {% else %}
-      <span class="toc-issue-unavailable">
-        Facsimiles<span class="visually-hidden"> not available for Vol. {{ volume_num }} No. {{ issue_num }}</span>
-      </span>
-    {% endif %}
-  </td>
+  {# How2 issues have no page facsimiles or PDFs, so they get no cells for them. #}
+  {% if not digital_only %}
+    <td class="toc-issue-action">
+      {% if has_page_facsimiles %}
+        <a href="{{ digital_url|default(url) }}/page-facsimiles" class="toc-issue-link">
+          Page facsimiles<span class="visually-hidden"> of Vol. {{ volume_num }} No. {{ issue_num }}</span>
+        </a>
+      {% else %}
+        <span class="toc-issue-unavailable">
+          Page facsimiles<span class="visually-hidden"> not available for Vol. {{ volume_num }} No. {{ issue_num }}</span>
+        </span>
+      {% endif %}
+    </td>
+    <td class="toc-issue-action">
+      {% if pdf_url %}
+        <a href="{{ pdf_url }}" class="toc-issue-link">
+          PDF<span class="visually-hidden"> of Vol. {{ volume_num }} No. {{ issue_num }}</span>
+        </a>
+      {% else %}
+        <span class="toc-issue-unavailable">
+          PDF<span class="visually-hidden"> not yet available for Vol. {{ volume_num }} No. {{ issue_num }}</span>
+        </span>
+      {% endif %}
+    </td>
+  {% endif %}
 </tr>

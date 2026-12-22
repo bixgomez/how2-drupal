@@ -2,5 +2,6 @@
   label: label,
   image: content.field_volume_image,
   issue_count: node.field_issues|length,
+  digital_only: node.field_journal_name.value == 'how2',
   content: content|without('field_volume_image'),
 } %}
